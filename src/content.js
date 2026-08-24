@@ -36,12 +36,14 @@ export const RISK_QUESTIONS = [
 /*  CONTENT: THE 13 CATEGORIES                                         */
 /* ------------------------------------------------------------------ */
 export const NA = -1; // sentinel for "not applicable" question answers
+export const UNKNOWN = -2; // sentinel for "I don't know"
 
 export const OPT = [
   { label: "No", score: 0 },
   { label: "Partially / informally", score: 50 },
   { label: "Yes, fully & documented", score: 100 },
   { label: "N/A", score: NA },
+  { label: "I don't know", score: UNKNOWN },
 ];
 
 export const CATEGORIES = [
@@ -241,11 +243,12 @@ export function computeCategoryScores(catAnswers, riskAnswers) {
       scores[cat.id] = null;
       return;
     }
-    // Exclude individually-marked N/A answers from the average, so a question
-    // that doesn't apply to this org doesn't drag its score down.
-    const applicable = answers.filter((a) => a !== NA);
+    // Exclude individually-marked N/A and "I don't know" answers from the
+    // average — neither is evidence of good or poor practice, so neither
+    // should move the score in either direction.
+    const applicable = answers.filter((a) => a !== NA && a !== UNKNOWN);
     if (applicable.length === 0) {
-      scores[cat.id] = null; // every question in this category was marked N/A
+      scores[cat.id] = null; // every question in this category was N/A or unknown
       return;
     }
     scores[cat.id] = Math.round(applicable.reduce((a, b) => a + b, 0) / applicable.length);
@@ -329,3 +332,15 @@ export function buildSampleRecord() {
     isSample: true,
   };
 }
+
+/* ------------------------------------------------------------------ */
+/*  STAFF INSTRUCTIONS (shown on the home screen before starting)      */
+/* ------------------------------------------------------------------ */
+export const STAFF_INSTRUCTIONS = [
+  "You'll need your organization's access code. Your Lighthouse consultant or your organization's leadership can give you this — it's not something you set up yourself.",
+  "This covers 13 areas of child safeguarding practice, with a few quick questions in each. Plan for about 10–15 minutes.",
+  "Answer based on what your organization actually does today, not what you think should be true or what's aspirational.",
+  "If a question genuinely doesn't apply to you or your role, choose N/A rather than guessing. That keeps the score accurate instead of penalizing something that was never relevant.",
+  "Your name and role are visible to your organization's leadership alongside your answers — this isn't anonymous, but it also isn't a performance review. It's meant to build an honest, complete picture of where your organization stands.",
+  "You'll see your own results immediately after submitting, including what's working well and what needs attention.",
+];

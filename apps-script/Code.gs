@@ -12,7 +12,7 @@ var ASSESSMENTS_SHEET = "Assessments";
 
 // CHANGE THIS to your own password before deploying, then redeploy
 // (Deploy > Manage deployments > New version) for the change to take effect.
-var ADMIN_PASSWORD = "marie007";
+var ADMIN_PASSWORD = "changeme123";
 
 var ORGS_HEADERS = ["orgCode", "orgName", "leadershipCode", "createdDate"];
 var ASSESSMENTS_HEADERS = [

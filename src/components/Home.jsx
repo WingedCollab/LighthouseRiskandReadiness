@@ -1,9 +1,11 @@
-import React from "react";
-import { ArrowRight, ClipboardList, LineChart, FileSearch } from "lucide-react";
+import React, { useState } from "react";
+import { ArrowRight, ClipboardList, LineChart, FileSearch, ListChecks, ChevronDown, ChevronUp } from "lucide-react";
 import { BRAND, btnGhost, btnPrimary, cardStyle } from "../theme.js";
+import { STAFF_INSTRUCTIONS } from "../content.js";
 import { Logo, WebMotif } from "./Bits.jsx";
 
 export default function Home({ onStaff, onLeadership, onSample, onAdmin }) {
+  const [showInstructions, setShowInstructions] = useState(false);
   return (
     <div>
       <div
@@ -55,6 +57,44 @@ export default function Home({ onStaff, onLeadership, onSample, onAdmin }) {
       </div>
 
       <div style={{ maxWidth: 880, margin: "0 auto", padding: "44px 24px 90px" }}>
+        <div style={{ ...cardStyle, marginBottom: 24, padding: 0, overflow: "hidden" }}>
+          <button
+            onClick={() => setShowInstructions((v) => !v)}
+            style={{
+              width: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 12,
+              background: "none",
+              border: "none",
+              cursor: "pointer",
+              padding: "18px 22px",
+              textAlign: "left",
+              fontFamily: "Inter, sans-serif",
+            }}
+          >
+            <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <ListChecks size={20} color={BRAND.orange} />
+              <span style={{ fontWeight: 700, fontSize: 15, color: BRAND.ink }}>
+                Before you start — read this first
+              </span>
+            </span>
+            {showInstructions ? <ChevronUp size={18} color={BRAND.slate} /> : <ChevronDown size={18} color={BRAND.slate} />}
+          </button>
+          {showInstructions && (
+            <div style={{ padding: "0 22px 22px" }}>
+              <ol style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 10 }}>
+                {STAFF_INSTRUCTIONS.map((line, i) => (
+                  <li key={i} style={{ fontSize: 13.5, color: BRAND.ink, lineHeight: 1.6 }}>
+                    {line}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+        </div>
+
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
           <div style={{ ...cardStyle, padding: 28 }}>
             <div

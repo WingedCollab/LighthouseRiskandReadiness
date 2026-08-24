@@ -3,7 +3,7 @@ import { ArrowRight, ClipboardList, LineChart, FileSearch } from "lucide-react";
 import { BRAND, btnGhost, btnPrimary, cardStyle } from "../theme.js";
 import { Logo, WebMotif } from "./Bits.jsx";
 
-export default function Home({ onStaff, onLeadership, onSample }) {
+export default function Home({ onStaff, onLeadership, onSample, onAdmin }) {
   return (
     <div>
       <div
@@ -116,6 +116,23 @@ export default function Home({ onStaff, onLeadership, onSample }) {
         <div style={{ textAlign: "center", marginTop: 32 }}>
           <button onClick={onSample} style={btnGhost}>
             <FileSearch size={16} /> See an example report first
+          </button>
+        </div>
+
+        <div style={{ textAlign: "center", marginTop: 56 }}>
+          <button
+            onClick={onAdmin}
+            style={{
+              background: "none",
+              border: "none",
+              color: BRAND.slate,
+              fontSize: 12,
+              cursor: "pointer",
+              opacity: 0.6,
+              fontFamily: "Inter, sans-serif",
+            }}
+          >
+            Lighthouse admin
           </button>
         </div>
       </div>

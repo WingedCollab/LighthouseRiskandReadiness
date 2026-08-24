@@ -8,6 +8,7 @@ import Wizard from "./components/Wizard.jsx";
 import ResultsPage from "./components/ResultsPage.jsx";
 import LeadershipGate from "./components/LeadershipGate.jsx";
 import OrgDashboard from "./components/OrgDashboard.jsx";
+import AdminPanel from "./components/AdminPanel.jsx";
 
 export default function App() {
   const [view, setView] = useState("home");
@@ -72,8 +73,11 @@ export default function App() {
             setReturnTo("home");
             setView("results");
           }}
+          onAdmin={() => setView("admin")}
         />
       )}
+
+      {view === "admin" && <AdminPanel onCancel={goHome} />}
 
       {view === "staffGate" && (
         <StaffGate

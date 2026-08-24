@@ -10,6 +10,10 @@
 var ORGS_SHEET = "Orgs";
 var ASSESSMENTS_SHEET = "Assessments";
 
+// CHANGE THIS to your own password before deploying, then redeploy
+// (Deploy > Manage deployments > New version) for the change to take effect.
+var ADMIN_PASSWORD = "marie007";
+
 var ORGS_HEADERS = ["orgCode", "orgName", "leadershipCode", "createdDate"];
 var ASSESSMENTS_HEADERS = [
   "id",
@@ -47,7 +51,7 @@ function handle(e) {
   var result;
   try {
     if (action === "checkOrg") result = checkOrg(params.orgCode);
-    else if (action === "createOrg") result = createOrg(params.orgCode, params.orgName);
+    else if (action === "adminCreateOrg") result = adminCreateOrg(params);
     else if (action === "submitAssessment") result = submitAssessment(params);
     else if (action === "getBenchmark") result = getBenchmark();
     else if (action === "getOrgDashboard") result = getOrgDashboard(params.orgCode, params.leadershipCode);
@@ -114,15 +118,22 @@ function checkOrg(orgCode) {
   return { exists: false };
 }
 
-function createOrg(orgCode, orgName) {
-  if (!orgCode || !orgName) return { error: "Missing orgCode or orgName" };
+function adminCreateOrg(params) {
+  if (params.adminPassword !== ADMIN_PASSWORD) {
+    return { error: "Incorrect admin password." };
+  }
+  var orgCode = params.orgCode;
+  var orgName = params.orgName;
+  var leadershipCode = params.leadershipCode;
+  if (!orgCode || !orgName || !leadershipCode) {
+    return { error: "Missing orgCode, orgName, or leadershipCode." };
+  }
   var existing = checkOrg(orgCode);
-  if (existing.exists) return { error: "That access code is already registered." };
+  if (existing.exists) return { error: "That staff access code is already registered." };
 
   var sheet = getSheet(ORGS_SHEET, ORGS_HEADERS);
-  var leadershipCode = randomCode(6);
-  sheet.appendRow([orgCode.toUpperCase(), orgName, leadershipCode, new Date().toISOString()]);
-  return { orgName: orgName, leadershipCode: leadershipCode };
+  sheet.appendRow([orgCode.toUpperCase(), orgName, leadershipCode.toUpperCase(), new Date().toISOString()]);
+  return { success: true, orgName: orgName };
 }
 
 /* ------------------------------------------------------------------ */

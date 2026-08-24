@@ -1,19 +1,17 @@
 import React, { useState } from "react";
-import { ChevronLeft, ChevronRight, KeyRound, Building2, User, Copy, ShieldCheck } from "lucide-react";
-import { BRAND, btnPrimary, btnGhost, inputStyle, cardStyle, h2, pText } from "../theme.js";
+import { ChevronLeft, ChevronRight, KeyRound, Building2, User, MailQuestion } from "lucide-react";
+import { BRAND, btnPrimary, btnGhost, inputStyle, h2, pText } from "../theme.js";
 import { Eyebrow, Field } from "./Bits.jsx";
 import { api } from "../api.js";
 
 export default function StaffGate({ onReady, onCancel }) {
-  const [step, setStep] = useState("code"); // code | newOrgName | showLeadershipCode | staffInfo
+  const [step, setStep] = useState("code"); // code | notFound | staffInfo
   const [orgCode, setOrgCode] = useState("");
   const [orgName, setOrgName] = useState("");
-  const [leadershipCode, setLeadershipCode] = useState("");
   const [staffName, setStaffName] = useState("");
   const [staffRole, setStaffRole] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [copied, setCopied] = useState(false);
 
   const checkCode = async () => {
     if (!orgCode.trim()) return;
@@ -25,23 +23,8 @@ export default function StaffGate({ onReady, onCancel }) {
         setOrgName(res.orgName);
         setStep("staffInfo");
       } else {
-        setStep("newOrgName");
+        setStep("notFound");
       }
-    } catch (e) {
-      setError(e.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const createOrg = async () => {
-    if (!orgName.trim()) return;
-    setLoading(true);
-    setError("");
-    try {
-      const res = await api.createOrg(orgCode.trim().toUpperCase(), orgName.trim());
-      setLeadershipCode(res.leadershipCode);
-      setStep("showLeadershipCode");
     } catch (e) {
       setError(e.message);
     } finally {
@@ -59,12 +42,6 @@ export default function StaffGate({ onReady, onCancel }) {
     });
   };
 
-  const copyCode = () => {
-    navigator.clipboard?.writeText(leadershipCode);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  };
-
   return (
     <div style={{ minHeight: "100vh", background: BRAND.cream, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "60px 24px" }}>
       <div style={{ maxWidth: 480, width: "100%" }}>
@@ -73,8 +50,8 @@ export default function StaffGate({ onReady, onCancel }) {
             <Eyebrow>Staff Assessment</Eyebrow>
             <h2 style={h2}>Enter your organization's access code</h2>
             <p style={pText}>
-              Your Lighthouse consultant gave your organization a code. If this is the first
-              time anyone from your org has used it, you'll set it up here.
+              Your Lighthouse consultant gave your organization this code when you were set
+              up in the system.
             </p>
             <Field label="Access code" icon={<KeyRound size={16} />}>
               <input
@@ -98,58 +75,25 @@ export default function StaffGate({ onReady, onCancel }) {
           </>
         )}
 
-        {step === "newOrgName" && (
+        {step === "notFound" && (
           <>
-            <Eyebrow>New Organization</Eyebrow>
-            <h2 style={h2}>That code isn't registered yet</h2>
+            <Eyebrow>Code not recognized</Eyebrow>
+            <h2 style={h2}>We couldn't find that organization</h2>
             <p style={pText}>
-              You'll be the first to use it — name your organization and we'll set it up.
+              That access code isn't registered yet. Organizations are set up by your
+              Lighthouse consultant — reach out to them to get your organization added, or
+              double-check the code you were given.
             </p>
-            <Field label="Organization name" icon={<Building2 size={16} />}>
-              <input
-                autoFocus
-                value={orgName}
-                onChange={(e) => setOrgName(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && createOrg()}
-                placeholder="e.g. Riverside Youth Center"
-                style={inputStyle}
-              />
-            </Field>
-            {error && <p style={{ color: BRAND.red, fontSize: 13.5 }}>{error}</p>}
+            <div style={{ display: "flex", alignItems: "flex-start", gap: 10, background: "#FDF3E9", border: "1px solid #F2D9BB", borderRadius: 10, padding: "12px 16px", marginBottom: 8 }}>
+              <MailQuestion size={16} color={BRAND.amber} style={{ marginTop: 2, flexShrink: 0 }} />
+              <p style={{ fontSize: 13, color: BRAND.ink, margin: 0, lineHeight: 1.5 }}>
+                The code you entered was <strong>{orgCode.trim().toUpperCase()}</strong>. If
+                that looks right, it just hasn't been set up on our end yet.
+              </p>
+            </div>
             <div style={{ display: "flex", justifyContent: "space-between", marginTop: 24 }}>
               <button onClick={() => setStep("code")} style={btnGhost}>
-                <ChevronLeft size={16} /> Back
-              </button>
-              <button onClick={createOrg} disabled={loading || !orgName.trim()} style={btnPrimary}>
-                {loading ? "Setting up…" : "Create Organization"} <ChevronRight size={16} />
-              </button>
-            </div>
-          </>
-        )}
-
-        {step === "showLeadershipCode" && (
-          <>
-            <Eyebrow>Save this now</Eyebrow>
-            <h2 style={h2}>Your leadership dashboard code</h2>
-            <p style={pText}>
-              Give this code only to senior leadership. It's separate from the staff access
-              code and unlocks the org-wide dashboard, showing every staff member's results
-              combined. It won't be shown again.
-            </p>
-            <div style={{ ...cardStyle, display: "flex", alignItems: "center", justifyContent: "space-between", background: BRAND.plum, border: "none" }}>
-              <span style={{ fontFamily: "Oswald, sans-serif", fontSize: 26, letterSpacing: 3, color: "#fff", fontWeight: 700 }}>
-                {leadershipCode}
-              </span>
-              <button
-                onClick={copyCode}
-                style={{ ...btnGhost, borderColor: "rgba(255,255,255,0.4)", color: "#fff", background: "transparent" }}
-              >
-                <Copy size={15} /> {copied ? "Copied" : "Copy"}
-              </button>
-            </div>
-            <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 24 }}>
-              <button onClick={() => setStep("staffInfo")} style={btnPrimary}>
-                <ShieldCheck size={16} /> Saved it — Continue
+                <ChevronLeft size={16} /> Try a different code
               </button>
             </div>
           </>

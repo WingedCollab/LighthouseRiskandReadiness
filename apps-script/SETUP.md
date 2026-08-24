@@ -53,12 +53,29 @@ pick up changes when you push a new version this way.
 
 ## Giving out access codes
 
-There's no admin screen for creating org codes ahead of time — the first staff member
-from an organization who enters a code that doesn't exist yet is walked through
-naming their org, and the app hands them a separate leadership code to pass along
-to senior leadership. You can also just open the "Orgs" tab in the Sheet directly to
-see every code and organization that's been registered, or add rows there yourself
-ahead of time if you'd rather issue codes proactively.
+Organizations are registered by you, not by staff self-service. From the app's home
+screen, click the small "Lighthouse admin" link at the bottom, enter your admin
+password (see below), and fill in the org name, a staff access code, and a leadership
+code — you choose both codes yourself. Staff use the access code to take the
+assessment; whoever you give the leadership code to can view that org's combined
+dashboard. If a staff member enters a code that isn't registered yet, the app tells
+them to contact you rather than letting them set it up themselves.
+
+You can also always open the "Orgs" tab in the Sheet directly to see every
+organization and its codes.
+
+### Setting your admin password
+
+Open `Code.gs` in the Apps Script editor and find this line near the top:
+
+```javascript
+var ADMIN_PASSWORD = "changeme123";
+```
+
+Change `"changeme123"` to a real password of your choosing, save, then create a
+**new deployment version** (Deploy > Manage deployments > pencil/edit icon > New
+version > Deploy) — editing the script alone doesn't update the live Web App until
+you do this.
 
 ## A note on privacy
 

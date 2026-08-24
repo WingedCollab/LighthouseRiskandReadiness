@@ -20,7 +20,8 @@ async function call(action, payload = {}) {
 
 export const api = {
   checkOrg: (orgCode) => call("checkOrg", { orgCode }),
-  createOrg: (orgCode, orgName) => call("createOrg", { orgCode, orgName }),
+  adminCreateOrg: (orgCode, orgName, leadershipCode, adminPassword) =>
+    call("adminCreateOrg", { orgCode, orgName, leadershipCode, adminPassword }),
   submitAssessment: (record) => call("submitAssessment", record),
   getBenchmark: () => call("getBenchmark"),
   getOrgDashboard: (orgCode, leadershipCode) =>

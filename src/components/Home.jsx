@@ -15,7 +15,7 @@ export default function Home({ onStaff, onLeadership, onSample }) {
           overflow: "hidden",
         }}
       >
-        <div style={{ position: "absolute", right: -60, top: -60 }}>
+        <div style={{ position: "absolute", right: -110, top: -110 }}>
           <WebMotif />
         </div>
         <div style={{ maxWidth: 880, margin: "0 auto", position: "relative", zIndex: 1 }}>

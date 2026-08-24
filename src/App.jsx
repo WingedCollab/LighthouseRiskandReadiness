@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { BRAND, FONT_IMPORT } from "./theme.js";
 import { api } from "./api.js";
-import { buildSampleRecord } from "./content.js";
+import { buildSampleRecord, DEFAULT_BENCHMARK, MIN_BENCHMARK_SAMPLE } from "./content.js";
 import Home from "./components/Home.jsx";
 import StaffGate from "./components/StaffGate.jsx";
 import Wizard from "./components/Wizard.jsx";
@@ -11,7 +11,8 @@ import OrgDashboard from "./components/OrgDashboard.jsx";
 
 export default function App() {
   const [view, setView] = useState("home");
-  const [benchmark, setBenchmark] = useState({});
+  const [benchmark, setBenchmark] = useState(DEFAULT_BENCHMARK);
+  const [benchmarkIsEstimate, setBenchmarkIsEstimate] = useState(true);
   const [staffContext, setStaffContext] = useState(null); // {orgCode, orgName, staffName, staffRole}
   const [activeRecord, setActiveRecord] = useState(null);
   const [dashboardCtx, setDashboardCtx] = useState(null); // {orgCode, orgName, assessments}
@@ -20,15 +21,28 @@ export default function App() {
   const refreshBenchmark = useCallback(async () => {
     try {
       const res = await api.getBenchmark();
-      setBenchmark(res.averages || {});
+      const count = res.assessmentCount || 0;
+      if (count >= MIN_BENCHMARK_SAMPLE) {
+        // Enough real submissions — use them, filling any category still
+        // short on data with the general estimate.
+        setBenchmark({ ...DEFAULT_BENCHMARK, ...(res.averages || {}) });
+        setBenchmarkIsEstimate(false);
+      } else {
+        setBenchmark(DEFAULT_BENCHMARK);
+        setBenchmarkIsEstimate(true);
+      }
     } catch {
-      // Benchmark is a nice-to-have; fail silently if the backend isn't connected yet.
+      // Benchmark is a nice-to-have; keep the general estimate if the backend isn't connected yet.
+      setBenchmark(DEFAULT_BENCHMARK);
+      setBenchmarkIsEstimate(true);
     }
   }, []);
 
   useEffect(() => {
     refreshBenchmark();
   }, [refreshBenchmark]);
+
+  const compareLabel = benchmarkIsEstimate ? "General Estimate" : "Cross-Org Average";
 
   const goHome = () => {
     setStaffContext(null);
@@ -91,6 +105,7 @@ export default function App() {
         <ResultsPage
           record={activeRecord}
           benchmark={benchmark}
+          compareLabel={compareLabel}
           backLabel={returnTo === "orgDashboard" ? "Back to Dashboard" : "Home"}
           showRestart={returnTo !== "orgDashboard"}
           onBack={() => {
@@ -124,6 +139,7 @@ export default function App() {
           orgName={dashboardCtx.orgName}
           assessments={dashboardCtx.assessments}
           benchmark={benchmark}
+          compareLabel={compareLabel}
           onHome={goHome}
           onViewStaff={(record) => {
             setActiveRecord(record);

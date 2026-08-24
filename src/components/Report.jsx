@@ -89,8 +89,8 @@ export default function Report({
           <RadarChart data={radarData} outerRadius="70%">
             <PolarGrid stroke="#E5DDD3" />
             <PolarAngleAxis dataKey="category" tick={{ fill: BRAND.ink, fontSize: 11 }} />
-            <Radar name={compareLabel} dataKey={compareLabel} stroke={BRAND.slate} fill={BRAND.slate} fillOpacity={0.15} />
-            <Radar name={primaryLabel} dataKey={primaryLabel} stroke={BRAND.orange} fill={BRAND.orange} fillOpacity={0.35} />
+            <Radar name={compareLabel} dataKey={compareLabel} stroke={BRAND.greyLight} fill={BRAND.greyLight} fillOpacity={0.35} />
+            <Radar name={primaryLabel} dataKey={primaryLabel} stroke={BRAND.purple} fill={BRAND.purple} fillOpacity={0.4} />
             <Legend />
             <Tooltip />
           </RadarChart>

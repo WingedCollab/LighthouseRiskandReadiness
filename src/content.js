@@ -35,10 +35,13 @@ export const RISK_QUESTIONS = [
 /* ------------------------------------------------------------------ */
 /*  CONTENT: THE 13 CATEGORIES                                         */
 /* ------------------------------------------------------------------ */
+export const NA = -1; // sentinel for "not applicable" question answers
+
 export const OPT = [
   { label: "No", score: 0 },
   { label: "Partially / informally", score: 50 },
   { label: "Yes, fully & documented", score: 100 },
+  { label: "N/A", score: NA },
 ];
 
 export const CATEGORIES = [
@@ -230,7 +233,7 @@ export function computeCategoryScores(catAnswers, riskAnswers) {
   const scores = {};
   CATEGORIES.forEach((cat) => {
     if (cat.gateId && riskAnswers[cat.gateId] === false) {
-      scores[cat.id] = null; // N/A
+      scores[cat.id] = null; // N/A — whole category doesn't apply
       return;
     }
     const answers = catAnswers[cat.id] || [];
@@ -238,8 +241,14 @@ export function computeCategoryScores(catAnswers, riskAnswers) {
       scores[cat.id] = null;
       return;
     }
-    const sum = answers.reduce((a, b) => a + b, 0);
-    scores[cat.id] = Math.round(sum / answers.length);
+    // Exclude individually-marked N/A answers from the average, so a question
+    // that doesn't apply to this org doesn't drag its score down.
+    const applicable = answers.filter((a) => a !== NA);
+    if (applicable.length === 0) {
+      scores[cat.id] = null; // every question in this category was marked N/A
+      return;
+    }
+    scores[cat.id] = Math.round(applicable.reduce((a, b) => a + b, 0) / applicable.length);
   });
   return scores;
 }
@@ -252,6 +261,37 @@ export function overallScore(catScores) {
 
 export const uid = () =>
   `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+
+/* ------------------------------------------------------------------ */
+/*  CROSS-ORG BENCHMARK FALLBACK                                       */
+/* ------------------------------------------------------------------ */
+// Minimum number of real submitted assessments before the radar chart
+// switches from this general estimate to your own accumulated data.
+export const MIN_BENCHMARK_SAMPLE = 5;
+
+// A general, order-of-magnitude estimate of where youth-serving
+// organizations commonly land on each practice — not drawn from any single
+// proprietary dataset. Used only as a placeholder comparison line until
+// enough real assessments exist to show an honest cross-org average.
+// Categories often cited as lagging (formal digital-communication policy,
+// state-law distribution, legal/insurance readiness) are set lower;
+// categories orgs commonly already have some version of (open reporting
+// channels, background checks) are set higher.
+export const DEFAULT_BENCHMARK = {
+  abuseDefense: 45,
+  abusePrevention: 60,
+  childProtection: 65,
+  digitalCommunication: 35,
+  openCommunication: 70,
+  parentPolicies: 50,
+  policyReview: 45,
+  screening: 70,
+  stateLaws: 40,
+  visitorSignIn: 60,
+  volunteerProcedures: 50,
+  vulnerableYouths: 45,
+  transportation: 50,
+};
 
 /* ------------------------------------------------------------------ */
 /*  SAMPLE REPORT (for the homepage "see an example" link)             */

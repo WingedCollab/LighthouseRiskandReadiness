@@ -5,18 +5,27 @@ import { scoreBand } from "../content.js";
 export function Logo({ size = 28, color = BRAND.cream }) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" fill="none">
-      <path
-        d="M24 4C15 4 12 14 12 22c0 12 12 20 12 20s12-8 12-20c0-8-3-18-12-18Z"
-        stroke={color}
-        strokeWidth="2.5"
-        fill="none"
-      />
-      <circle cx="24" cy="21" r="5" fill={color} />
+      {/* light rays */}
+      <path d="M31 11 L36 8" stroke={color} strokeWidth="2" strokeLinecap="round" />
+      <path d="M31 15 L37 15" stroke={color} strokeWidth="2" strokeLinecap="round" />
+      <path d="M17 11 L12 8" stroke={color} strokeWidth="2" strokeLinecap="round" />
+      <path d="M17 15 L11 15" stroke={color} strokeWidth="2" strokeLinecap="round" />
+      {/* roof */}
+      <path d="M18.5 8 L24 3 L29.5 8 Z" stroke={color} strokeWidth="2" strokeLinejoin="round" fill="none" />
+      {/* lantern room */}
+      <rect x="19.5" y="8" width="9" height="4.5" rx="0.5" stroke={color} strokeWidth="2" fill="none" />
+      {/* tower */}
+      <path d="M20.5 44 L21.5 12.5 L26.5 12.5 L27.5 44 Z" stroke={color} strokeWidth="2" strokeLinejoin="round" fill="none" />
+      {/* stripe bands */}
+      <path d="M21 22h6" stroke={color} strokeWidth="1.5" />
+      <path d="M20.7 32h6.6" stroke={color} strokeWidth="1.5" />
+      {/* base */}
+      <path d="M15 44h18" stroke={color} strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }
 
-export function WebMotif({ opacity = 0.12, size = 420 }) {
+export function WebMotif({ opacity = 0.2, size = 520 }) {
   const rings = [0.2, 0.4, 0.6, 0.8, 1];
   const spokes = 12;
   const cx = size / 2,

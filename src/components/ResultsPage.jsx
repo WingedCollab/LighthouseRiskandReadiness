@@ -7,6 +7,7 @@ import Report from "./Report.jsx";
 export default function ResultsPage({
   record,
   benchmark,
+  compareLabel = "Cross-Org Average",
   onBack,
   backLabel = "Dashboard",
   onRestart,
@@ -52,8 +53,8 @@ export default function ResultsPage({
           overflow: "hidden",
         }}
       >
-        <div style={{ position: "absolute", right: -80, top: -100 }}>
-          <WebMotif opacity={0.15} size={480} />
+        <div style={{ position: "absolute", right: -140, top: -160 }}>
+          <WebMotif opacity={0.24} size={580} />
         </div>
         <div style={{ maxWidth: 880, margin: "0 auto", position: "relative", zIndex: 1 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16, opacity: 0.85 }}>
@@ -91,7 +92,7 @@ export default function ResultsPage({
         <Report
           overallScore={record.overallScore}
           categoryScores={record.categoryScores}
-          compareLabel="Cross-Org Average"
+          compareLabel={compareLabel}
           compareScores={benchmark}
           primaryLabel={record.staffName || "Score"}
         />

@@ -5,7 +5,7 @@ import { Logo, WebMotif, SectionTitle } from "./Bits.jsx";
 import { CATEGORIES, scoreBand, overallScore } from "../content.js";
 import Report from "./Report.jsx";
 
-export default function OrgDashboard({ orgCode, orgName, assessments, benchmark, onHome, onViewStaff }) {
+export default function OrgDashboard({ orgCode, orgName, assessments, benchmark, compareLabel = "Cross-Org Average", onHome, onViewStaff }) {
   const aggregate = useMemo(() => {
     const sums = {};
     const counts = {};
@@ -64,8 +64,8 @@ export default function OrgDashboard({ orgCode, orgName, assessments, benchmark,
           overflow: "hidden",
         }}
       >
-        <div style={{ position: "absolute", right: -80, top: -100 }}>
-          <WebMotif opacity={0.15} size={480} />
+        <div style={{ position: "absolute", right: -140, top: -160 }}>
+          <WebMotif opacity={0.24} size={580} />
         </div>
         <div style={{ maxWidth: 880, margin: "0 auto", position: "relative", zIndex: 1 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16, opacity: 0.85 }}>
@@ -107,7 +107,7 @@ export default function OrgDashboard({ orgCode, orgName, assessments, benchmark,
             <Report
               overallScore={orgOverall}
               categoryScores={aggregate}
-              compareLabel="Cross-Org Average"
+              compareLabel={compareLabel}
               compareScores={benchmark}
               primaryLabel={orgName}
             />

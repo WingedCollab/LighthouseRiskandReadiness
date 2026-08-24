@@ -3,6 +3,8 @@ export const BRAND = {
   plumDark: "#2A1D33",
   orange: "#E8721E",
   orangeLight: "#F2955A",
+  purple: "#6B3F86",
+  greyLight: "#C9C2BB",
   teal: "#0E3B35",
   navy: "#14213D",
   cream: "#FBF7F2",
